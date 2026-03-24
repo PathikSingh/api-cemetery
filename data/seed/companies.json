@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Twitter / X Corp",
+    "slug": "twitter",
+    "logoUrl": "/logos/twitter.png",
+    "website": "https://twitter.com"
+  },
+  {
+    "name": "Google",
+    "slug": "google",
+    "logoUrl": "/logos/google.png",
+    "website": "https://google.com"
+  },
+  {
+    "name": "Facebook / Meta",
+    "slug": "meta",
+    "logoUrl": "/logos/meta.png",
+    "website": "https://meta.com"
+  },
+  {
+    "name": "Reddit Inc.",
+    "slug": "reddit",
+    "logoUrl": "/logos/reddit.png",
+    "website": "https://reddit.com"
+  },
+  {
+    "name": "Parse",
+    "slug": "parse",
+    "logoUrl": "/logos/parse.png",
+    "website": "https://parseplatform.org"
+  }
+]

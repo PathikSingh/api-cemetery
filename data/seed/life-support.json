@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Reddit API",
+    "slug": "reddit-api",
+    "companySlug": "reddit", 
+    "description": "After the 2023 pricing changes, many third-party apps were killed, but the API still technically exists.",
+    "category": "social",
+    "deprecationDate": "2023-04-18",
+    "currentStatus": "Extremely high pricing, most third-party apps shut down.",
+    "healthScore": 40,
+    "officialNoticeUrl": "https://www.reddit.com/r/reddit/comments/12qw9g3/an_update_regarding_reddits_api/"
+  }
+]

@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id         String   @id @default(uuid())
+  name       String
+  slug       String   @unique
+  logoUrl    String?  @map("logo_url")
+  website    String?
+  killCount  Int      @default(0) @map("kill_count")
+  createdAt  DateTime @default(now()) @map("created_at")
+  
+  deadApis    DeadApi[]
+  lifeSupport LifeSupportApi[]
+  alerts      AlertSubscription[]
+
+  @@map("companies")
+}
+
+enum DeathCause {
+  CORPORATE_DECISION
+  COMPANY_SHUTDOWN
+  REPLACED_BY_BETTER
+  GOVERNMENT_REGULATION
+  SECURITY_VULNERABILITY
+  OPEN_SOURCE_ABANDONED
+  ACQUISITION
+  COST_CUTTING
+  LOW_USAGE
+  TECHNICAL_DEBT
+  UNKNOWN
+
+  @@map("death_cause")
+}
+
+model DeadApi {
+  id                 String     @id @default(uuid())
+  name               String
+  slug               String     @unique
+  companyId          String?    @map("company_id")
+  company            Company?   @relation(fields: [companyId], references: [id])
+  description        String?
+  category           String?
+  bornDate           DateTime?  @map("born_date")
+  diedDate           DateTime?  @map("died_date")
+  announcedDate      DateTime?  @map("announced_date")
+  deathCause         DeathCause @map("death_cause")
+  deathDescription   String?    @map("death_description")
+  officialNoticeUrl  String?    @map("official_notice_url")
+  estimatedApps      Int?       @map("estimated_apps")
+  knownAppsKilled    String[]   @map("known_apps_killed")
+  severityScore      Decimal?   @default(0.0) @map("severity_score") @db.Decimal(3, 1)
+  communityVotes     Int        @default(0) @map("community_votes")
+  gravestoneType     String?    @map("gravestone_type")
+  epitaph            String?
+  lastWords          String?    @map("last_words")
+  imageUrl           String?    @map("image_url")
+  isVerified         Boolean    @default(false) @map("is_verified")
+  viewCount          Int        @default(0) @map("view_count")
+  createdAt          DateTime   @default(now()) @map("created_at")
+  updatedAt          DateTime   @updatedAt @map("updated_at")
+  
+  eulogies           Eulogy[]
+  graveVisits        GraveVisit[]
+
+  @@map("dead_apis")
+}
+
+model LifeSupportApi {
+  id                  String   @id @default(uuid())
+  name                String
+  slug                String   @unique
+  companyId           String?  @map("company_id")
+  company             Company? @relation(fields: [companyId], references: [id])
+  description         String?
+  category            String?
+  deprecationDate     DateTime? @map("deprecation_date")
+  expectedDeathDate   DateTime? @map("expected_death_date")
+  currentStatus       String?   @map("current_status")
+  healthScore         Int?      @map("health_score")
+  officialNoticeUrl   String?   @map("official_notice_url")
+  isVerified          Boolean   @default(false) @map("is_verified")
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  @@map("life_support_apis")
+}
+
+model Submission {
+  id              String      @id @default(uuid())
+  submitterEmail  String?     @map("submitter_email")
+  submitterName   String?     @map("submitter_name")
+  apiName         String      @map("api_name")
+  companyName     String?     @map("company_name")
+  diedDate        DateTime?   @map("died_date")
+  deathCause      DeathCause? @map("death_cause")
+  description     String?
+  sourceUrl       String?     @map("source_url")
+  status          String      @default("pending")
+  adminNotes      String?     @map("admin_notes")
+  createdAt       DateTime    @default(now()) @map("created_at")
+
+  @@map("submissions")
+}
+
+model Eulogy {
+  id          String   @id @default(uuid())
+  apiId       String?  @map("api_id")
+  api         DeadApi? @relation(fields: [apiId], references: [id])
+  authorName  String?  @map("author_name")
+  authorEmail String?  @map("author_email")
+  content     String
+  isApproved  Boolean  @default(false) @map("is_approved")
+  upvotes     Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("eulogies")
+}
+
+model AlertSubscription {
+  id             String   @id @default(uuid())
+  userEmail      String   @map("user_email")
+  apiName        String?  @map("api_name")
+  category       String?
+  companyId      String?  @map("company_id")
+  company        Company? @relation(fields: [companyId], references: [id])
+  plan           String?
+  stripeSubId    String?  @map("stripe_sub_id")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("alert_subscriptions")
+}
+
+model GraveVisit {
+  id        String   @id @default(uuid())
+  apiId     String?  @map("api_id")
+  api       DeadApi? @relation(fields: [apiId], references: [id])
+  visitedAt DateTime @default(now()) @map("visited_at")
+  referrer  String?
+
+  @@map("grave_visits")
+}
