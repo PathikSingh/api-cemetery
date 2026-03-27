@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #04050a;
+  --foreground: #f5f7fb;
+  --site-bg: #04050a;
+  --site-fg: #f5f7fb;
+  --accent: #ff657d;
+  --accent-cool: #82a8ff;
 }
 
 @theme inline {
@@ -12,15 +16,77 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.noise-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(circle at center, black, transparent 85%);
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6rem 1.25rem auto;
+  height: 28rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(121, 167, 255, 0.18), transparent 62%);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.scan-beam {
+  background: linear-gradient(
+    180deg,
+    rgba(126, 163, 255, 0) 0%,
+    rgba(126, 163, 255, 0.05) 25%,
+    rgba(126, 163, 255, 0.16) 50%,
+    rgba(126, 163, 255, 0.05) 75%,
+    rgba(126, 163, 255, 0) 100%
+  );
+  clip-path: polygon(44% 0%, 56% 0%, 68% 100%, 32% 100%);
+  filter: blur(14px);
+  animation: scan-drift 8s ease-in-out infinite;
+}
+
+@keyframes scan-drift {
+  0%,
+  100% {
+    transform: translateX(-2%) translateY(-1%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(2%) translateY(1%);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-frame::before {
+    inset: 5rem 0 auto;
+    height: 20rem;
+  }
 }

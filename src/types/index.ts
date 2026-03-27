@@ -16,3 +16,16 @@ export type DeadApi = {
   gravestoneType: string;
   epitaph: string;
 };
+
+export type LifeSupportApi = {
+  name: string;
+  slug: string;
+  companySlug: string;
+  description: string;
+  category: string;
+  deprecationDate: string | null;
+  expectedDeathDate?: string | null;
+  currentStatus: string;
+  healthScore: number;
+  officialNoticeUrl: string | null;
+};

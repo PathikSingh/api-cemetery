@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# API Cemetery
 
-## Getting Started
+API Cemetery is a cinematic memorial archive for discontinued APIs and an early-warning surface for APIs already drifting toward deprecation. It combines a 3D orbital graveyard, searchable memorial records, and a "life support" monitoring layer into one developer-facing experience.
 
-First, run the development server:
+## Why this project exists
+
+When major APIs shut down, developers usually piece the story together from scattered changelogs, old announcements, and social posts. API Cemetery is designed to become a durable reference for:
+
+- what died
+- why it died
+- how much damage it caused
+- which APIs are already showing warning signs
+
+## Current experience
+
+- Orbital "Active Graveyard" hero built with React Three Fiber
+- Search and filter across memorial entries
+- Individual memorial pages for dead APIs
+- Life Support Ward for APIs at risk
+- Atmospheric motion, hover intelligence, and ambient audio
+- Prisma schema and seed pipeline for future data-backed expansion
+
+## Tech stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Three.js with React Three Fiber and Drei
+- Framer Motion
+- Prisma
+
+## Local development
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The current homepage reads from local seed data:
 
-## Learn More
+- `data/seed/dead-apis.json`
+- `data/seed/life-support.json`
+- `data/seed/companies.json`
 
-To learn more about Next.js, take a look at the following resources:
+Prisma schema and seed scripts are already included so the project can grow into a database-backed product.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run seed
+```
 
-## Deploy on Vercel
+## Validation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The project is verified with:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
+
+## Roadmap direction
+
+- Expand the archive with more dead APIs and richer records
+- Add real submissions, moderation, and editorial workflows
+- Add alerts and monitoring for at-risk APIs
+- Improve SEO, social sharing, and memorial discoverability
+- Move the live frontend from seed JSON to a production data backend
